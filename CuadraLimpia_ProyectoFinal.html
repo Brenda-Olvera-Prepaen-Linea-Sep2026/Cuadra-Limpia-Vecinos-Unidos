@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuadra Limpia, Vecinos Unidos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d6a4f;
+    --verde-medio: #40916c;
+    --verde-claro: #74c69d;
+    --verde-palido: #d8f3dc;
+    --crema: #faf7f2;
+    --cafe: #3d2b1f;
+    --cafe-claro: #7a5c4e;
+    --acento: #b7e4c7;
+    --texto: #1b1b1b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVEGACIÓN ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,106,79,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--verde);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--cafe-claro);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--verde); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--verde-palido) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--acento) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--verde-palido);
+    color: var(--verde);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    color: var(--cafe);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--verde);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--cafe-claro);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--verde);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    border: 2px solid var(--verde);
+  }
+
+  .btn-primary:hover {
+    background: var(--verde-medio);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45,106,79,0.25);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--verde);
+    padding: 0.9rem 2rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    border: 2px solid var(--verde);
+  }
+
+  .btn-secondary:hover {
+    background: var(--verde-palido);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 24px 64px rgba(45,106,79,0.12);
+    border: 1px solid rgba(45,106,79,0.08);
+  }
+
+  .hero-card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--cafe);
+    margin-bottom: 1rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .stat-box {
+    background: var(--verde-palido);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--verde);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--cafe-claro);
+    font-weight: 500;
+  }
+
+  /* ── SECCIONES GENERALES ── */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--cafe);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--cafe-claro);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SOBRE EL PROYECTO ── */
+  .sobre {
+    background: white;
+    border-radius: 2rem;
+    margin: 0 2rem;
+    padding: 5rem;
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .sobre-info p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--cafe-claro);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .sobre-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .dato-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    background: var(--crema);
+    border-radius: 0.75rem;
+    border-left: 3px solid var(--verde-claro);
+  }
+
+  .dato-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+  .dato-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .dato-value {
+    font-size: 0.95rem;
+    color: var(--cafe);
+    font-weight: 400;
+  }
+
+  /* ── OBJETIVOS ── */
+  .objetivos { background: var(--crema); }
+
+  .obj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .obj-card {
+    background: white;
+    border-radius: 1.2rem;
+    padding: 2rem;
+    border: 1px solid rgba(45,106,79,0.1);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .obj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+  }
+
+  .obj-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45,106,79,0.12);
+  }
+
+  .obj-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    color: var(--verde-palido);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .obj-tipo {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verde-medio);
+    margin-bottom: 0.75rem;
+  }
+
+  .obj-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--cafe);
+    margin-bottom: 0.75rem;
+  }
+
+  .obj-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--cafe-claro);
+    font-weight: 300;
+  }
+
+  .obj-metas {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--verde-medio);
+    font-weight: 500;
+  }
+
+  .meta-dot {
+    width: 6px; height: 6px;
+    background: var(--verde-claro);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── JUSTIFICACIÓN ── */
+  .justificacion {
+    background: var(--verde);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .justificacion::before {
+    content: '"';
+    position: absolute;
+    top: -2rem;
+    left: 3rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 20rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .justificacion .section-tag { color: var(--verde-claro); }
+  .justificacion .section-title { color: white; }
+  .justificacion .section-subtitle { color: rgba(255,255,255,0.75); max-width: 100%; }
+
+  .just-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .just-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 1.2rem;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+
+  .just-card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-3px);
+  }
+
+  .just-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .just-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: white;
+    margin-bottom: 0.75rem;
+  }
+
+  .just-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+
+  /* ── ORGANIZACIÓN ── */
+  .organizacion { background: white; }
+
+  .fases-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .fases-timeline::before {
+    content: '';
+    position: absolute;
+    left: 2rem;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--verde), var(--verde-claro), transparent);
+  }
+
+  .fase-item {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    align-items: start;
+  }
+
+  .fase-num {
+    width: 4rem; height: 4rem;
+    background: var(--verde);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 4px var(--crema), 0 0 0 6px var(--verde-palido);
+  }
+
+  .fase-content {
+    background: var(--crema);
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+  }
+
+  .fase-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .fase-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--cafe);
+  }
+
+  .fase-duracion {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--verde-medio);
+    background: var(--verde-palido);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+  }
+
+  .fase-actividades {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .act-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    color: var(--cafe-claro);
+  }
+
+  .act-item::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--verde-claro);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── TECNOLOGÍAS ── */
+  .tecnologias { background: var(--crema); }
+
+  .tec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tec-card {
+    background: white;
+    border-radius: 1.2rem;
+    padding: 2rem;
+    border: 1px solid rgba(45,106,79,0.08);
+    transition: all 0.3s;
+  }
+
+  .tec-card:hover {
+    box-shadow: 0 12px 32px rgba(45,106,79,0.1);
+    transform: translateY(-3px);
+  }
+
+  .tec-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .tec-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--cafe);
+    margin-bottom: 0.5rem;
+  }
+
+  .tec-card p {
+    font-size: 0.88rem;
+    color: var(--cafe-claro);
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .tec-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tec-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .tec-tag.ventaja {
+    background: var(--verde-palido);
+    color: var(--verde);
+  }
+
+  .tec-tag.desventaja {
+    background: #fff3e0;
+    color: #e65100;
+  }
+
+  /* ── CONTROL ── */
+  .control { background: white; }
+
+  .escenarios-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .escenario-card {
+    border-radius: 1.2rem;
+    padding: 2rem;
+    border: 2px solid;
+  }
+
+  .escenario-mejor {
+    background: var(--verde-palido);
+    border-color: var(--verde-claro);
+  }
+
+  .escenario-peor {
+    background: #fff3f3;
+    border-color: #ffcdd2;
+  }
+
+  .escenario-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .badge-mejor { background: var(--verde); color: white; }
+  .badge-peor { background: #e53935; color: white; }
+
+  .escenario-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--cafe);
+    margin-bottom: 0.75rem;
+  }
+
+  .escenario-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--cafe-claro);
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .estandares-titulo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--cafe);
+    margin-bottom: 1.5rem;
+  }
+
+  .estandares-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .estandar-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: var(--crema);
+    border-radius: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--cafe-claro);
+    line-height: 1.4;
+  }
+
+  .estandar-num {
+    width: 1.4rem; height: 1.4rem;
+    background: var(--verde);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── REFLEXIÓN ── */
+  .reflexion {
+    background: var(--cafe);
+    color: white;
+  }
+
+  .reflexion .section-tag { color: var(--verde-claro); }
+  .reflexion .section-title { color: white; }
+
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .ref-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.2rem;
+    padding: 2rem;
+  }
+
+  .ref-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--verde-claro);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ref-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .ref-card li {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.7);
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .ref-card li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--verde-claro);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--crema);
+    border-top: 1px solid rgba(45,106,79,0.12);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--verde);
+  }
+
+  .footer-info {
+    font-size: 0.85rem;
+    color: var(--cafe-claro);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .footer-modulo {
+    font-size: 0.8rem;
+    color: var(--cafe-claro);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ── ANIMACIONES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    .sobre { margin: 0; padding: 3rem 1.5rem; border-radius: 0; }
+    .sobre-grid, .obj-grid, .just-grid, .tec-grid, .escenarios-grid, .ref-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">♻ Cuadra Limpia</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Proyecto</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#organizacion">Organización</a></li>
+    <li><a href="#tecnologias">Tecnología</a></li>
+    <li><a href="#control">Control</a></li>
+    <li><a href="#reflexion">Reflexión</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Proyecto Comunitario · Módulo 23</span>
+    <h1 class="hero-title">Cuadra Limpia,<br><em>Vecinos Unidos</em></h1>
+    <p class="hero-desc">Un proyecto comunitario para reducir la acumulación de basura en las esquinas mediante la coordinación vecinal y el uso de tecnologías emergentes.</p>
+    <div class="hero-cta">
+      <a href="#sobre" class="btn-primary">Conocer el proyecto</a>
+      <a href="#tecnologias" class="btn-secondary">Tecnologías usadas</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <span class="hero-card-icon">🏘️</span>
+      <h3>Magdalena Contreras, CDMX</h3>
+      <p style="font-size:0.9rem;color:#7a5c4e;line-height:1.6;font-weight:300;">Proyecto desarrollado durante los Módulos 22 y 23 de Prepa en Línea SEP, enfocado en la coordinación vecinal para el manejo correcto de residuos sólidos.</p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Semanas de ejecución</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">70%</span>
+          <span class="stat-label">Reducción esperada</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">$75</span>
+          <span class="stat-label">Presupuesto total</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Familias participantes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE EL PROYECTO -->
+<section id="sobre">
+  <div class="sobre fade-in">
+    <div class="sobre-grid">
+      <div class="sobre-info">
+        <span class="section-tag">Descripción general</span>
+        <h2 class="section-title">¿De qué trata<br>el proyecto?</h2>
+        <p>El proyecto "Cuadra Limpia, Vecinos Unidos" surgió como respuesta a un problema cotidiano en mi cuadra de Magdalena Contreras: la acumulación de basura en las esquinas causada por el desconocimiento de los horarios del camión recolector.</p>
+        <p>Muchos vecinos sacaban la basura a destiempo, lo que generaba bolsas acumuladas por horas, malos olores, fauna nociva y conflictos entre vecinos. La solución no requería grandes recursos ni intervención gubernamental, sino organización y comunicación efectiva.</p>
+        <p>La propuesta consiste en crear un grupo de WhatsApp con 5-10 familias de la cuadra para enviar recordatorios 30 minutos antes del paso del camión, complementado con carteles informativos en puntos visibles de la cuadra.</p>
+      </div>
+      <div class="sobre-datos">
+        <div class="dato-item">
+          <span class="dato-icon">📍</span>
+          <div>
+            <span class="dato-label">Ubicación</span>
+            <span class="dato-value">Magdalena Contreras, Ciudad de México</span>
+          </div>
+        </div>
+        <div class="dato-item">
+          <span class="dato-icon">🎯</span>
+          <div>
+            <span class="dato-label">Problema</span>
+            <span class="dato-value">Acumulación de basura por desconocimiento de horarios del camión recolector</span>
+          </div>
+        </div>
+        <div class="dato-item">
+          <span class="dato-icon">💡</span>
+          <div>
+            <span class="dato-label">Solución</span>
+            <span class="dato-value">Grupo WhatsApp con recordatorios + carteles informativos en la cuadra</span>
+          </div>
+        </div>
+        <div class="dato-item">
+          <span class="dato-icon">📅</span>
+          <div>
+            <span class="dato-label">Duración</span>
+            <span class="dato-value">4 semanas (16 marzo — 12 abril 2026)</span>
+          </div>
+        </div>
+        <div class="dato-item">
+          <span class="dato-icon">💰</span>
+          <div>
+            <span class="dato-label">Presupuesto</span>
+            <span class="dato-value">~$75 pesos (carteles, materiales y cinta)</span>
+          </div>
+        </div>
+        <div class="dato-item">
+          <span class="dato-icon">👥</span>
+          <div>
+            <span class="dato-label">Beneficiarios</span>
+            <span class="dato-value">5-10 familias de la cuadra (expandible a más)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVOS -->
+<section id="objetivos" class="objetivos">
+  <span class="section-tag fade-in">Planificación</span>
+  <h2 class="section-title fade-in">Objetivos y Metas</h2>
+  <p class="section-subtitle fade-in">El proyecto busca lograr un cambio real en los hábitos de manejo de residuos mediante tres ámbitos de acción complementarios.</p>
+
+  <div style="background:white;border-radius:1.2rem;padding:2rem;margin-bottom:2rem;border:1px solid rgba(45,106,79,0.1);" class="fade-in">
+    <span class="section-tag">Objetivo general</span>
+    <p style="font-size:1rem;line-height:1.7;color:#3d2b1f;margin-top:0.5rem;">Lograr que los vecinos de mi cuadra en Magdalena Contreras saquen la basura en los horarios correctos del camión recolector, reduciendo la acumulación de desechos en las esquinas y mejorando las condiciones de limpieza y salud de la comunidad.</p>
+  </div>
+
+  <div class="obj-grid fade-in">
+    <div class="obj-card">
+      <div class="obj-num">01</div>
+      <div class="obj-tipo">Ámbito Ambiental</div>
+      <h4>Reducir la basura acumulada</h4>
+      <p>Reducir la acumulación de basura en las esquinas mediante la difusión de horarios del camión recolector.</p>
+      <div class="obj-metas">
+        <div class="meta-item"><span class="meta-dot"></span>Confirmar horarios en la semana 1</div>
+        <div class="meta-item"><span class="meta-dot"></span>Reducción del 60-70% al mes</div>
+        <div class="meta-item"><span class="meta-dot"></span>Evaluación con fotos comparativas</div>
+      </div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">02</div>
+      <div class="obj-tipo">Ámbito Social</div>
+      <h4>Promover la organización vecinal</h4>
+      <p>Coordinar a los vecinos mediante comunicación accesible para sacar la basura en el momento adecuado.</p>
+      <div class="obj-metas">
+        <div class="meta-item"><span class="meta-dot"></span>5+ familias en grupo WhatsApp</div>
+        <div class="meta-item"><span class="meta-dot"></span>Recordatorios 3 veces por semana</div>
+        <div class="meta-item"><span class="meta-dot"></span>3-5 familias nuevas al segundo mes</div>
+      </div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">03</div>
+      <div class="obj-tipo">Ámbito Educativo</div>
+      <h4>Informar con señalización visible</h4>
+      <p>Informar de manera visible y permanente sobre los horarios del camión mediante carteles en espacios comunes.</p>
+      <div class="obj-metas">
+        <div class="meta-item"><span class="meta-dot"></span>2-3 carteles en puntos visibles</div>
+        <div class="meta-item"><span class="meta-dot"></span>Duración mínima: 2 semanas</div>
+        <div class="meta-item"><span class="meta-dot"></span>Actualización si cambian horarios</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JUSTIFICACIÓN -->
+<section id="justificacion" class="justificacion">
+  <span class="section-tag">¿Por qué este proyecto?</span>
+  <h2 class="section-title fade-in">Justificación</h2>
+  <p class="section-subtitle fade-in">El proyecto responde a una necesidad real y urgente en tres dimensiones fundamentales.</p>
+  <div class="just-grid fade-in">
+    <div class="just-card">
+      <span class="just-icon">🌿</span>
+      <h4>Razón Ambiental</h4>
+      <p>La basura acumulada contamina el entorno, genera plagas, malos olores y puede taponar coladeras causando inundaciones. Coordinando los horarios, reducimos significativamente estos impactos negativos en el ambiente inmediato.</p>
+    </div>
+    <div class="just-card">
+      <span class="just-icon">🤝</span>
+      <h4>Razón Social</h4>
+      <p>Los conflictos entre vecinos por la basura mal colocada generan tensiones innecesarias. Este proyecto fomenta la organización vecinal y demuestra que trabajando juntos podemos resolver problemas comunes de forma sencilla.</p>
+    </div>
+    <div class="just-card">
+      <span class="just-icon">📚</span>
+      <h4>Razón Educativa</h4>
+      <p>Muchos vecinos, especialmente adultos mayores, no tienen acceso a información clara sobre los horarios. Los carteles y recordatorios garantizan que la información llegue a todos, sin importar su edad o acceso tecnológico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZACIÓN -->
+<section id="organizacion" class="organizacion">
+  <span class="section-tag fade-in">Fases del proyecto</span>
+  <h2 class="section-title fade-in">Organización y Actividades</h2>
+  <p class="section-subtitle fade-in">El proyecto se desarrolla en tres fases consecutivas a lo largo de 4 semanas.</p>
+
+  <div class="fases-timeline fade-in">
+    <div class="fase-item">
+      <div class="fase-num">1</div>
+      <div class="fase-content">
+        <div class="fase-header">
+          <span class="fase-titulo">Actividades Previas</span>
+          <span class="fase-duracion">16–22 marzo · 7 días</span>
+        </div>
+        <div class="fase-actividades">
+          <div class="act-item">Investigar horarios oficiales del camión recolector contactando a la alcaldía</div>
+          <div class="act-item">Observar durante la semana los horarios reales del camión en la cuadra</div>
+          <div class="act-item">Crear grupo de WhatsApp e invitar a 5-10 familias de la cuadra</div>
+          <div class="act-item">Diseñar y elaborar 2-3 carteles informativos con los horarios del camión</div>
+        </div>
+      </div>
+    </div>
+    <div class="fase-item">
+      <div class="fase-num">2</div>
+      <div class="fase-content">
+        <div class="fase-header">
+          <span class="fase-titulo">Actividades de Desarrollo</span>
+          <span class="fase-duracion">23 marzo–5 abril · 14 días</span>
+        </div>
+        <div class="fase-actividades">
+          <div class="act-item">Colocar carteles en postes y paredes visibles de la cuadra</div>
+          <div class="act-item">Enviar recordatorios por WhatsApp 30 minutos antes del camión (3 veces/semana)</div>
+          <div class="act-item">Mantener comunicación activa con los vecinos del grupo</div>
+          <div class="act-item">Incorporar 3-5 familias adicionales al proyecto</div>
+        </div>
+      </div>
+    </div>
+    <div class="fase-item">
+      <div class="fase-num">3</div>
+      <div class="fase-content">
+        <div class="fase-header">
+          <span class="fase-titulo">Actividades de Concreción</span>
+          <span class="fase-duracion">6–12 abril · 7 días</span>
+        </div>
+        <div class="fase-actividades">
+          <div class="act-item">Evaluar resultados: observar reducción de basura en esquinas</div>
+          <div class="act-item">Preguntar opiniones a los vecinos participantes sobre el proyecto</div>
+          <div class="act-item">Realizar mantenimiento: reemplazar carteles dañados y actualizar horarios</div>
+          <div class="act-item">Documentar aprendizajes y compartir experiencia con otras cuadras</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGÍAS -->
+<section id="tecnologias" class="tecnologias">
+  <span class="section-tag fade-in">Módulo 23 · Tecnologías emergentes</span>
+  <h2 class="section-title fade-in">Tecnologías Utilizadas</h2>
+  <p class="section-subtitle fade-in">Las tecnologías emergentes seleccionadas para este proyecto fueron elegidas por su accesibilidad, familiaridad para los vecinos y efectividad en la comunicación comunitaria.</p>
+
+  <div class="tec-grid fade-in">
+    <div class="tec-card">
+      <span class="tec-icon">💬</span>
+      <h4>WhatsApp Business</h4>
+      <p>Principal herramienta de comunicación del proyecto. Permite enviar recordatorios masivos mediante listas de difusión sin necesitar un grupo ruidoso, programar mensajes y ver quién los leyó.</p>
+      <div class="tec-tags">
+        <span class="tec-tag ventaja">✓ Gratuito y accesible</span>
+        <span class="tec-tag ventaja">✓ Familiar para todos</span>
+        <span class="tec-tag ventaja">✓ Comunicación inmediata</span>
+        <span class="tec-tag desventaja">✗ Requiere smartphone</span>
+        <span class="tec-tag desventaja">✗ Depende de internet</span>
+      </div>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">📹</span>
+      <h4>Google Meet / Zoom</h4>
+      <p>Herramienta para resolver problemas grupales de forma virtual. Permite reuniones de emergencia si surge algún conflicto con los horarios o si necesito coordinar con más vecinos sin reunión presencial.</p>
+      <div class="tec-tags">
+        <span class="tec-tag ventaja">✓ Sin traslados</span>
+        <span class="tec-tag ventaja">✓ Grabación de acuerdos</span>
+        <span class="tec-tag desventaja">✗ Requiere internet estable</span>
+        <span class="tec-tag desventaja">✗ No todos la conocen</span>
+      </div>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">📊</span>
+      <h4>Google Forms</h4>
+      <p>Herramienta para evaluar resultados del proyecto de forma anónima y automática. Permite medir la satisfacción vecinal y recopilar opiniones sin incomodar a nadie.</p>
+      <div class="tec-tags">
+        <span class="tec-tag ventaja">✓ Resultados automáticos</span>
+        <span class="tec-tag ventaja">✓ Respuestas anónimas</span>
+        <span class="tec-tag desventaja">✗ Requiere cuenta Google</span>
+        <span class="tec-tag desventaja">✗ Solo en línea</span>
+      </div>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">📘</span>
+      <h4>Facebook (Grupos vecinales)</h4>
+      <p>Para la vinculación con otras cuadras y colonias interesadas en replicar el proyecto. Permite conectar con vecinos de zonas cercanas que tienen problemas similares de manejo de residuos.</p>
+      <div class="tec-tags">
+        <span class="tec-tag ventaja">✓ Amplio alcance</span>
+        <span class="tec-tag ventaja">✓ Grupos locales activos</span>
+        <span class="tec-tag desventaja">✗ Saturación de información</span>
+        <span class="tec-tag desventaja">✗ Privacidad limitada</span>
+      </div>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">📍</span>
+      <h4>Nextdoor</h4>
+      <p>Red social específica para vecindarios que permite conectar exclusivamente con personas del mismo vecindario. Ideal para encontrar colaboradores cercanos interesados en el proyecto.</p>
+      <div class="tec-tags">
+        <span class="tec-tag ventaja">✓ Solo vecinos reales</span>
+        <span class="tec-tag ventaja">✓ Enfocada en comunidad</span>
+        <span class="tec-tag desventaja">✗ Poco conocida en México</span>
+        <span class="tec-tag desventaja">✗ Usuarios limitados</span>
+      </div>
+    </div>
+    <div class="tec-card">
+      <span class="tec-icon">📋</span>
+      <h4>Canva / Google Slides</h4>
+      <p>Herramientas digitales utilizadas para el diseño de los carteles informativos y presentaciones del proyecto. Permiten crear materiales visuales atractivos y profesionales sin conocimientos avanzados.</p>
+      <div class="tec-tags">
+        <span class="tec-tag ventaja">✓ Fácil de usar</span>
+        <span class="tec-tag ventaja">✓ Plantillas gratuitas</span>
+        <span class="tec-tag desventaja">✗ Requiere internet</span>
+        <span class="tec-tag desventaja">✗ Versión gratis limitada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROL -->
+<section id="control" class="control">
+  <span class="section-tag fade-in">Fase 6</span>
+  <h2 class="section-title fade-in">Control: Medir y Corregir</h2>
+  <p class="section-subtitle fade-in">Se definieron escenarios posibles y estándares para dar seguimiento al proyecto.</p>
+
+  <div class="escenarios-grid fade-in">
+    <div class="escenario-card escenario-mejor">
+      <span class="escenario-badge badge-mejor">✓ Mejor escenario</span>
+      <h4>Todo funciona como se planeó</h4>
+      <p>Los vecinos participan activamente, sacan la basura en horario correcto y el grupo de WhatsApp funciona bien. Se logra reducir 70% la basura acumulada.</p>
+      <strong style="font-size:0.85rem;color:#2d6a4f;">¿Cómo mantenerlo?</strong>
+      <p style="margin-top:0.4rem;">Continuar recordatorios, agradecer la participación, incorporar más familias y mantener carteles actualizados.</p>
+    </div>
+    <div class="escenario-card escenario-peor">
+      <span class="escenario-badge badge-peor">✗ Peor escenario</span>
+      <h4>Poca respuesta y problemas</h4>
+      <p>Los vecinos no responden mensajes, los carteles se dañan y cambian los horarios sin aviso. La basura sigue acumulándose.</p>
+      <strong style="font-size:0.85rem;color:#c62828;">¿Cómo mejorar?</strong>
+      <p style="margin-top:0.4rem;">Reunión presencial, carteles resistentes, contactar alcaldía para nuevos horarios y buscar un vecino líder que motive.</p>
+    </div>
+  </div>
+
+  <p class="estandares-titulo fade-in">10 Estándares de seguimiento</p>
+  <div class="estandares-grid fade-in">
+    <div class="estandar-item"><span class="estandar-num">1</span>Mínimo 5 familias activas en el grupo WhatsApp</div>
+    <div class="estandar-item"><span class="estandar-num">2</span>60% de reducción de basura acumulada al mes</div>
+    <div class="estandar-item"><span class="estandar-num">3</span>70% de vecinos leen los recordatorios</div>
+    <div class="estandar-item"><span class="estandar-num">4</span>Puntualidad en sacar basura al menos 80% de las veces</div>
+    <div class="estandar-item"><span class="estandar-num">5</span>Carteles en buen estado mínimo 2 semanas</div>
+    <div class="estandar-item"><span class="estandar-num">6</span>Recordatorios enviados 30 min antes del camión</div>
+    <div class="estandar-item"><span class="estandar-num">7</span>Mínimo 3 recordatorios enviados por semana</div>
+    <div class="estandar-item"><span class="estandar-num">8</span>75% de satisfacción en encuesta a vecinos</div>
+    <div class="estandar-item"><span class="estandar-num">9</span>Incorporar 3-5 familias nuevas al segundo mes</div>
+    <div class="estandar-item"><span class="estandar-num">10</span>Presupuesto total no mayor a $100 pesos</div>
+  </div>
+</section>
+
+<!-- REFLEXIÓN -->
+<section id="reflexion" class="reflexion">
+  <span class="section-tag">Cierre del proyecto</span>
+  <h2 class="section-title fade-in">Reflexión Final</h2>
+  <div class="ref-grid fade-in">
+    <div class="ref-card">
+      <h4>😓 Lo que más se me dificultó</h4>
+      <ul>
+        <li>Definir metas realistas sin caer en objetivos demasiado ambiciosos para un proyecto pequeño</li>
+        <li>Identificar exactamente qué recursos necesitaba y cuánto costaría cada actividad</li>
+        <li>Convencer a los vecinos de participar, ya que algunos desconfían de nuevas iniciativas</li>
+        <li>Organizar el diagrama de Gantt con fechas reales y distribuir bien los tiempos</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h4>🏆 Mis logros</h4>
+      <ul>
+        <li>Aprendí a planificar un proyecto real con objetivos, metas y recursos concretos</li>
+        <li>Descubrí que las tecnologías emergentes no necesitan ser complejas para ser efectivas</li>
+        <li>Logré estructurar una propuesta de solución coherente y ejecutable con muy bajo presupuesto</li>
+        <li>Entendí la importancia del control y los estándares para medir el éxito de un proyecto</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">♻ Cuadra Limpia, Vecinos Unidos</div>
+  <div class="footer-info">
+    Brenda Tamara Olvera Mora<br>
+    Prepa en Línea SEP · Grupo M23C1G58-015
+  </div>
+  <div class="footer-modulo">
+    Módulo 23 · Fase Final<br>
+    Magdalena Contreras, CDMX · 2026
+  </div>
+</footer>
+
+<script>
+  // Animación de entrada al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
